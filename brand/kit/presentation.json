@@ -1,0 +1,29 @@
+{
+  "brand": "CodeSheets",
+  "tagline": "Services informatiques gérés en Guinée",
+  "brief": "Fournisseur de services gérés (MSP, infogérance, GSTI, helpdesk) basé à Kagbélen, Dubréka, appuyé par des partenaires au Canada. L'identité doit paraître moderne, proche et rigoureuse.",
+  "adjectives": ["moderne", "proche", "rigoureuse"],
+  "criteria": "Lisible à 16 px, fonctionne en une couleur, se distingue des logos d'informatique bleus à circuits.",
+  "industry": "services",
+  "mockups": ["business-card", "website", "signage", "social", "badge", "favicon-tab"],
+  "nav": ["Services", "Méthode", "Devis"],
+  "brand_color": "#3D5230",
+  "greyscale": false,
+  "designer": "CodeSheets",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Les Lignes",
+      "symbol": "codesheets-symbole-mono-3d5230.svg",
+      "lockup": "codesheets-horizontal-couleur.svg",
+      "idea": "Un C formé de huit lignes, comme des lignes de code ou les feuilles d'un dossier bien rangé.",
+      "rationale": [
+        "Les lignes régulières disent la rigueur et l'ordre",
+        "Le C reste lisible jusqu'à 16 px grâce à la version à 5 bandes",
+        "Vert et kaki : une palette qui sort du bleu habituel de l'informatique"
+      ]
+    }
+  ],
+  "recommendation": "Version finale retenue : le symbole vert, le nom en noir, le kaki pour les fonds sombres.",
+  "next_steps": ["Imprimer cartes de visite et enseigne", "Utiliser l'avatar carré sur Facebook et TikTok", "Faire une recherche de marque avant dépôt"]
+}
