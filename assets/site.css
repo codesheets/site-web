@@ -1,0 +1,81 @@
+/*
+  CodeSheets : les éléments propres au site, communs aux trois pages (index.html, en/index.html, credits.html).
+  Couleurs de la charte (brand/kit/GUIDE.md) : vert #3D5230, kaki #C9B98F, noir #15180F, blanc cassé #F6F4EE.
+  Contrastes vérifiés : blanc cassé sur vert 7,8:1 ; kaki éclairci #D6CBAC sur vert 5,3:1 ;
+  texte #15180F sur kaki clair #E6DFCD 13,5:1. Le kaki pur (4,4:1 sur le vert) ne sert qu'au décor.
+*/
+:root {
+  --cs-vert: #3d5230;
+  --cs-kaki: #c9b98f;
+  --cs-kaki-texte: #d6cbac;
+  --cs-kaki-clair: #e6dfcd;
+  --cs-blanc: #f6f4ee;
+}
+
+/* ---------------------------------------------------------------- encadrés « Pour votre entreprise » */
+.why { background: var(--cs-kaki-clair); box-shadow: inset 4px 0 0 var(--cs-vert); }
+
+/* ---------------------------------------------------------------- pied de page
+   Une bande verte. Son bord haut reprend le symbole : 8 bandes kaki, deux fois plus épaisses que leurs
+   espaces, les quatre du milieu courtes (l'ouverture du C), étirées sur toute la largeur. */
+.site-footer {
+  --bg: var(--cs-vert); --ink: var(--cs-blanc); --muted: var(--cs-kaki-texte);
+  --line: color-mix(in oklab, var(--cs-blanc) 20%, transparent);
+  --action: var(--cs-blanc); --action-ink: var(--cs-vert);
+  background: var(--bg); color: var(--ink);
+  padding: var(--s-5) 0 calc(var(--s-6) + var(--bar, 0px));
+}
+.site-footer__stripes {
+  --b: 4px; --g: 2px; --open: 34%;
+  height: calc(8 * var(--b) + 7 * var(--g));
+  margin-bottom: var(--s-8);
+  background:
+    linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 0 / 100% var(--b),
+    linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 calc(1 * (var(--b) + var(--g))) / 100% var(--b),
+    linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 calc(2 * (var(--b) + var(--g))) / var(--open) var(--b),
+    linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 calc(3 * (var(--b) + var(--g))) / var(--open) var(--b),
+    linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 calc(4 * (var(--b) + var(--g))) / var(--open) var(--b),
+    linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 calc(5 * (var(--b) + var(--g))) / var(--open) var(--b),
+    linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 calc(6 * (var(--b) + var(--g))) / 100% var(--b),
+    linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 calc(7 * (var(--b) + var(--g))) / 100% var(--b);
+  background-repeat: no-repeat;
+}
+@media (min-width: 1024px) { .site-footer__stripes { --b: 6px; --g: 3px; --open: 38%; } }
+
+.site-footer a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+                 text-decoration-color: var(--line); transition: text-decoration-color var(--dur, 160ms) var(--ease, ease); }
+.site-footer a:hover { text-decoration-color: currentColor; }
+.site-footer a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+.site-footer__main { row-gap: var(--s-7); align-items: start; }
+.site-footer__mark { display: inline-flex; align-items: center; gap: 14px; text-decoration: none !important;
+                     font: var(--display-weight) clamp(28px, 2.4vw, 36px)/1 var(--font-display); letter-spacing: -0.02em; }
+.site-footer__mark img { width: 44px; height: 44px; flex: none; }
+.site-footer__brand p { margin-top: var(--s-4); max-width: 34ch; color: var(--muted); font-size: 17px; line-height: 1.5; }
+
+.site-footer__contact { display: grid; gap: var(--s-4); font-size: 17px; }
+.site-footer__phones { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.site-footer__phones a { font: var(--display-weight) clamp(26px, 2.4vw, 34px)/1.15 var(--font-display); letter-spacing: -0.02em; }
+.site-footer__tag { margin-left: var(--s-2); font-size: 14px; color: var(--muted); }
+.site-footer__contact address { font-style: normal; color: var(--muted); }
+
+.site-footer__social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-5); }
+.site-footer__social a { display: inline-flex; align-items: center; gap: var(--s-2); }
+.site-footer__social img { width: 20px; height: 20px; }
+
+.site-footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6);
+                    margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); font-weight: 500; }
+.site-footer__nav a { text-decoration-color: transparent; }
+.site-footer__nav a:hover { text-decoration-color: currentColor; }
+.site-footer__lang { margin-left: auto; }
+
+.site-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6);
+                      margin-top: var(--s-5); font-size: 14px; color: var(--muted); }
+
+@media (max-width: 639px) {
+  .site-footer { padding-top: var(--s-4); }
+  .site-footer__stripes { margin-bottom: var(--s-7); }
+  .site-footer__main { row-gap: var(--s-6); }
+  .site-footer__nav { margin-top: var(--s-7); gap: var(--s-3) var(--s-5); }
+  .site-footer__lang { margin-left: 0; }
+}

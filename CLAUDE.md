@@ -12,7 +12,9 @@ Un site vitrine statique pour **CodeSheets**, une entreprise de services informa
 
 - `index.html` (FR) et `en/index.html` (EN) sont deux copies de la même page, avec la même structure et les mêmes ids de sections et d'éléments. **Toute modification de l'une doit être faite aussi dans l'autre.** La page EN accède à tous les fichiers communs par `../` (`../assets/...`, `../favicon.ico`). Gardez les chemins relatifs corrects quand vous copiez du balisage d'une page à l'autre.
 - `credits.html` liste les crédits photos. Les sources des photos sont enregistrées dans `assets/img/credits.json`.
-- Les liens Facebook et TikTok du pied de page sont masqués (`hidden`) tant que les vraies adresses des pages ne sont pas connues.
+- `assets/site.css` contient ce qui est propre à CodeSheets et commun aux trois pages : les couleurs de la charte (`--cs-*`, contrastes vérifiés en tête du fichier), le pied de page vert (`.site-footer`, bordé des 8 bandes du symbole) et le fond kaki clair des encadrés `.why`. Il est chargé avant les blocs `<style>` des pages, qui l'emportent donc à spécificité égale.
+- Les liens Facebook et TikTok du pied de page (`.site-footer__social`) sont masqués (`hidden`) tant que les vraies adresses des pages ne sont pas connues.
+- Sur `credits.html`, les liens vers des sections pointent vers `index.html#…`, puisque ces sections n'existent que sur l'accueil.
 - Chaque page porte son CSS propre dans des blocs `<style>` dans le `<head>`. Le seul JS en ligne est le petit script en fin de `<body>` qui referme le menu Services et ouvre le panneau « peek » d'un service (`data-peek` / `data-peek-to`).
 - Les images marquées `data-source="stand-in"` sont des photos de banque d'images provisoires. Le bloc des logos partenaires de la section expertise (`brand/partenaires/NOM.svg`) est commenté en attendant les logos ; le dossier `brand/partenaires/` n'existe pas encore.
 

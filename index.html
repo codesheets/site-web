@@ -180,6 +180,7 @@
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
 :root {
   --p-bg: #f6f4ee; --p-surface: #eae6d9; --p-ink: #15180f; --p-muted: #575c4e;
@@ -204,25 +205,11 @@
   :is(#services, #securite) .ic-row img { height: 24px; width: auto; display: block; }
   .devis-photo { --pl-r: 1.33; }
   @media (max-width: 639px) { #methode { min-height: calc(2 * 100lvh); } }
-  /* the close was removed at the client's request: the footer is only as tall as its links */
-  body > footer.closing { height: auto !important; min-height: 0 !important; padding: var(--s-9) 0 calc(var(--s-7) + var(--bar)); border-top: 1px solid var(--line); }
-  body > footer.closing > .wrap { height: auto; }
-  body > footer.closing .closing__links > .grid { align-items: start; }
   @media (min-width: 1024px) { .nav .nav__item.is-dismissed > .nav__menu { opacity: 0; visibility: hidden; transform: translateY(-6px); transition-delay: 0s; } .nav .nav__item.is-dismissed > .nav__link .chev { transform: none; } }
-  body > footer.closing h3.foot-contact__title { margin-bottom: var(--s-6); font: var(--display-weight) clamp(28px, 2.6vw, 40px)/1.1 var(--font-display); }
-  .foot-contact .footer__address { font: inherit; font-size: 17px; font-style: normal; }
-  .foot-contact a, .foot-contact li, .foot-contact p:not(.t-label) { font-size: 17px; }
-  .foot-contact { row-gap: var(--s-5); }
-  .foot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
-  .foot-tag { font-size: 13px; color: var(--p-muted); margin-left: 6px; }
-  .foot-social a { display: inline-flex; align-items: center; gap: var(--s-2); }
-  .foot-social img { width: 20px; height: 20px; display: block; }
-  @media (max-width: 1023px) { .foot-contact > div { grid-column: span 6; } }
-  @media (max-width: 639px) { .foot-contact > div { grid-column: 1 / -1; } }
   .contact-actions { margin-top: var(--s-6); }
   @media (max-width: 639px) { .devis-photo { --pl-r: 1.2; } }
   @media (max-width: 639px) { :is(#services, #securite) .ic-row { gap: var(--s-2); } :is(#services, #securite) .ic-row img { height: 18px; } }
-  .why { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-7); min-height: 440px; }
+  .why { border-radius: var(--r-lg); padding: var(--s-7); min-height: 440px; }
   .why__title { font: var(--display-weight) clamp(28px, 2.6vw, 40px)/1.1 var(--font-display); letter-spacing: -0.02em; margin: var(--s-4) 0 var(--s-6); }
   .why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
   .why__list li { padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: 17px; line-height: 1.45; }
@@ -505,39 +492,39 @@
   </section>
 </main>
 
-<footer class="footer closing footer--visit" id="contact" aria-label="Contact">
+<footer class="site-footer" id="contact" aria-label="Contact">
+  <div class="site-footer__stripes" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="closing__links">
-      <h3 class="foot-contact__title">Contact</h3>
-      <div class="grid foot-contact">
-        <div class="span-3 stack-2">
-          <p class="t-label">Adresse</p>
-          <address class="footer__address">Kagbélen, Dubréka</address>
-        </div>
-        <div class="span-3 stack-2">
-          <p class="t-label">Téléphones</p>
-          <ul class="foot-list">
-            <li><a href="https://wa.me/224620833502?text=Bonjour%20CodeSheets">620 83 35 02</a> <span class="foot-tag">WhatsApp</span></li>
-            <li><a href="tel:+224662858516">662 85 85 16</a></li>
-          </ul>
-        </div>
-        <div class="span-3 stack-2">
-          <p class="t-label">E-mail</p>
-          <p><a href="mailto:codesheets01@gmail.com">codesheets01@gmail.com</a></p>
-        </div>
+    <div class="grid site-footer__main">
+      <div class="span-5 site-footer__brand">
+        <a class="site-footer__mark" href="#top" aria-label="Accueil CodeSheets"><img src="brand/logo/symbol-kaki.svg" alt="" width="44" height="44">CodeSheets</a>
+        <p>Services informatiques gérés pour les entreprises de Guinée, avec une équipe sur place à Kagbélen.</p>
+      </div>
+      <div class="span-6 start-7 site-footer__contact">
+        <ul class="site-footer__phones">
+          <li><a href="https://wa.me/224620833502?text=Bonjour%20CodeSheets">620 83 35 02</a><span class="site-footer__tag">WhatsApp</span></li>
+          <li><a href="tel:+224662858516">662 85 85 16</a></li>
+        </ul>
+        <p><a href="mailto:codesheets01@gmail.com">codesheets01@gmail.com</a></p>
+        <address>Kagbélen, Dubréka</address>
         <!-- Réseaux sociaux masqués tant que les adresses des pages ne sont pas connues : mettre les adresses exactes
              des pages Facebook et TikTok de CodeSheets dans les liens ci-dessous, puis retirer l'attribut hidden. -->
-        <div class="span-3 stack-2" hidden>
-          <p class="t-label">Réseaux sociaux</p>
-          <ul class="foot-list foot-social">
+        <ul class="site-footer__social" aria-label="Réseaux sociaux" hidden>
             <li><a href="https://www.facebook.com/" rel="me noopener" target="_blank"><img data-icon="si:facebook" src="assets/icons/facebook.svg" alt="" width="20" height="20">Facebook</a></li>
             <li><a href="https://www.tiktok.com/" rel="me noopener" target="_blank"><img data-icon="si:tiktok" src="assets/icons/tiktok.svg" alt="" width="20" height="20">TikTok</a></li>
-          </ul>
-        </div>
+        </ul>
       </div>
-      <div class="footer__legal">
-        <span><a class="nav__logo" href="#top"><img class="logo-sym" src="brand/logo/symbol-vert.svg" alt="" width="28" height="28">CodeSheets</a> &nbsp; &copy; 2026 &nbsp;·&nbsp; <a class="credits" href="credits.html">Crédits photos</a></span>
-      </div>
+    </div>
+    <nav class="site-footer__nav" aria-label="Plan du site">
+      <a href="#services">Services</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#methode">Méthode</a>
+      <a href="#devis">Contact et devis</a>
+      <a class="site-footer__lang" href="en/" hreflang="en" lang="en">English</a>
+    </nav>
+    <div class="site-footer__legal">
+      <span>&copy; 2026 CodeSheets</span>
+      <a href="credits.html">Crédits photos</a>
     </div>
   </div>
 </footer>
