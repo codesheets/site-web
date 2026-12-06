@@ -173,9 +173,8 @@
 </script>
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -289,7 +288,7 @@
               <a href="#s-conseil">Conseil et projets TI<span>Matériel, licences, pilotage</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#projets">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f139261010-500.jpg" alt="Une salle informatique avec ses armoires de serveurs" data-source="stand-in" data-subject="salle informatique"></div>
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f139261010-500.webp" srcset="assets/img/photo-f139261010-500.webp 500w, assets/img/photo-f139261010-960.webp 960w" sizes="320px" alt="Une salle informatique avec ses armoires de serveurs" data-source="stand-in" data-subject="salle informatique"></div>
               <span class="t-card">Les systèmes installés</span>
               <span class="t-small muted">Linux, Windows, Odoo, Sage 100</span>
             </a>
@@ -318,7 +317,7 @@
         <div class="btn-row"><a class="btn btn--primary" href="#devis">Demander un devis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#services">Voir les services</a></div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img src="assets/img/photo-f20337579-1280.jpg" srcset="assets/img/photo-f20337579-500.jpg 500w, assets/img/photo-f20337579-960.jpg 960w, assets/img/photo-f20337579-1280.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" width="1280" height="853" alt="Une baie réseau : commutateurs câblés en bleu et vert, chaque câble étiqueté" style="--ly-pos: 50% 50%" fetchpriority="high" data-source="stand-in" data-subject="baie réseau câblée">
+        <img src="assets/img/photo-f20337579-1280.webp" srcset="assets/img/photo-f20337579-500.webp 500w, assets/img/photo-f20337579-960.webp 960w, assets/img/photo-f20337579-1280.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" width="1280" height="853" alt="Une baie réseau : commutateurs câblés en bleu et vert, chaque câble étiqueté" style="--ly-pos: 50% 50%" fetchpriority="high" data-source="stand-in" data-subject="baie réseau câblée">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Siège</span></div>
           <div class="ly-float__title">Kagbélen, Dubréka</div>
@@ -468,17 +467,17 @@
       <div class="mo-ph__head"><h2 id="methode-h">Les 3 étapes d’un contrat géré</h2><p>Un seul interlocuteur, du premier audit au helpdesk.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f120800147-960.jpg" alt="Une allée de baies de serveurs dans un centre de données" width="960" height="640"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f120800147-960.webp" srcset="assets/img/photo-f120800147-500.webp 500w, assets/img/photo-f120800147-960.webp 960w" sizes="100vw" loading="lazy" decoding="async" alt="Une allée de baies de serveurs dans un centre de données" width="960" height="640"></figure>
           <h3>Audit de vos postes et serveurs</h3>
           <p>Nous inventorions vos postes, serveurs et logiciels sur place, puis vous envoyons un devis écrit.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f201395036.jpg" alt="Un technicien raccorde des fibres optiques dans une baie réseau" width="1280" height="853"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f201395036-1280.webp" srcset="assets/img/photo-f201395036-500.webp 500w, assets/img/photo-f201395036-960.webp 960w, assets/img/photo-f201395036-1280.webp 1280w" sizes="100vw" loading="lazy" decoding="async" alt="Un technicien raccorde des fibres optiques dans une baie réseau" width="1280" height="853"></figure>
           <h3>Mise en service et formation</h3>
           <p>Nous corrigeons ce que l’audit révèle, installons la supervision et formons vos équipes.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f44808038-960.jpg" alt="Une salle de serveurs avec des baies alignées" width="960" height="640"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f44808038-960.webp" srcset="assets/img/photo-f44808038-500.webp 500w, assets/img/photo-f44808038-960.webp 960w" sizes="100vw" loading="lazy" decoding="async" alt="Une salle de serveurs avec des baies alignées" width="960" height="640"></figure>
           <h3>Suivi et helpdesk</h3>
           <p>Supervision continue, tickets suivis en GSTI et assistance à vos utilisateurs.</p>
         </li>
@@ -500,7 +499,7 @@
             <a class="btn btn--secondary" href="mailto:codesheets01@gmail.com?subject=Demande%20de%20devis&amp;body=Bonjour%20CodeSheets%2C%0A%0AEntreprise%20%3A%0ABesoin%20%3A%0A%0AMerci%20de%20me%20rappeler%20au%20%3A%20">Envoyer un e-mail</a>
           </div>
         </div>
-        <figure class="pl-photo devis-photo span-6 start-7"><img src="assets/img/photo-f106174662-960.jpg" srcset="assets/img/photo-f106174662-500.jpg 500w, assets/img/photo-f106174662-960.jpg 960w" sizes="(max-width: 639px) 100vw, 50vw" width="960" height="542" alt="Vue aérienne de Conakry, au bord de l’océan Atlantique" loading="lazy" decoding="async" data-source="stand-in" data-subject="Conakry"></figure>
+        <figure class="pl-photo devis-photo span-6 start-7"><img src="assets/img/photo-f106174662-960.webp" srcset="assets/img/photo-f106174662-500.webp 500w, assets/img/photo-f106174662-960.webp 960w" sizes="(max-width: 639px) 100vw, 50vw" width="960" height="542" alt="Vue aérienne de Conakry, au bord de l’océan Atlantique" loading="lazy" decoding="async" data-source="stand-in" data-subject="Conakry"></figure>
       </div>
     </div>
   </section>
@@ -526,10 +525,11 @@
           <p class="t-label">E-mail</p>
           <p><a href="mailto:codesheets01@gmail.com">codesheets01@gmail.com</a></p>
         </div>
-        <div class="span-3 stack-2">
+        <!-- Réseaux sociaux masqués tant que les adresses des pages ne sont pas connues : mettre les adresses exactes
+             des pages Facebook et TikTok de CodeSheets dans les liens ci-dessous, puis retirer l'attribut hidden. -->
+        <div class="span-3 stack-2" hidden>
           <p class="t-label">Réseaux sociaux</p>
           <ul class="foot-list foot-social">
-            <!-- REMPLACER : adresses exactes des pages Facebook et TikTok de CodeSheets -->
             <li><a href="https://www.facebook.com/" rel="me noopener" target="_blank"><img data-icon="si:facebook" src="assets/icons/facebook.svg" alt="" width="20" height="20">Facebook</a></li>
             <li><a href="https://www.tiktok.com/" rel="me noopener" target="_blank"><img data-icon="si:tiktok" src="assets/icons/tiktok.svg" alt="" width="20" height="20">TikTok</a></li>
           </ul>

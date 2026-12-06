@@ -1,0 +1,52 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Ce qu'est ce projet
+
+Un site vitrine statique pour **CodeSheets**, une entreprise de services informatiques gérés (MSP) en Guinée. C'est du HTML/CSS/JS simple : pas d'étape de build, pas de `package.json`, pas de tests. Il est servi tel quel par GitHub Pages à l'adresse `https://codesheets.github.io/site-web/`. Tout le contenu est d'abord en français, avec une copie en anglais.
+
+`README.md` est obsolète. Il parle de `style.css`, de `script.js` et d'un formulaire WhatsApp, qui n'existent plus.
+
+## Pages
+
+- `index.html` (FR) et `en/index.html` (EN) sont deux copies de la même page, avec la même structure et les mêmes ids de sections et d'éléments. **Toute modification de l'une doit être faite aussi dans l'autre.** La page EN accède à tous les fichiers communs par `../` (`../assets/...`, `../favicon.ico`). Gardez les chemins relatifs corrects quand vous copiez du balisage d'une page à l'autre.
+- `credits.html` liste les crédits photos. Les sources des photos sont enregistrées dans `assets/img/credits.json`.
+- Les liens Facebook et TikTok du pied de page sont masqués (`hidden`) tant que les vraies adresses des pages ne sont pas connues.
+- Chaque page porte son CSS propre dans des blocs `<style>` dans le `<head>`. Le seul JS en ligne est le petit script en fin de `<body>` qui referme le menu Services et ouvre le panneau « peek » d'un service (`data-peek` / `data-peek-to`).
+- Les images marquées `data-source="stand-in"` sont des photos de banque d'images provisoires. Le bloc des logos partenaires de la section expertise (`brand/partenaires/NOM.svg`) est commenté en attendant les logos ; le dossier `brand/partenaires/` n'existe pas encore.
+
+## Le système de design `assets/` (« taste-skill », copié dans le projet)
+
+`assets/` vient d'une bibliothèque de design copiée dans le projet. Ses démos, bancs d'essai et catalogues ont été supprimés (ils restent dans l'historique git) : il ne reste que ce que les pages chargent.
+
+- `assets/system.css` + `assets/system.js` : le système unique de grille, d'espacements, de typographie, d'arrondis, de boutons et de cartes. Le commentaire d'en-tête dit : *ne pas ajouter une deuxième grille, échelle d'espacements, échelle typographique, échelle d'arrondis, ni un autre style de bouton ou de carte.* La palette se règle par les variables `--p-*` sur `:root` dans la page.
+- `assets/ui/cards.css`, `assets/motion/motion.{css,js}`, `assets/layout/layout.{css,js}`, `assets/icons/icon.css`.
+- `assets/moments/moments.js` + `lib.js` + `photo-chapters/` : des « moments » au défilement, attachés par `data-moment="..."` sur une section.
+- `system.js` importe toujours `assets/ui/ui.js`. Il importe aussi à la demande `effects/fx.js` (si un élément a `data-fx` ou `data-glow`) et des fragments `ui/<nom>/` (si `data-ui`) : ces fichiers ont été supprimés, donc utiliser ces attributs demande de les récupérer dans l'historique git.
+- Icônes : `<img data-icon="..." src="assets/icons/<nom>.svg">`, un fichier SVG par icône utilisée. Les attributions sont dans `assets/icons/icons-credits.json`.
+- `assets/fonts/` : la police Schibsted Grotesk hébergée sur le site (`fonts.css`, deux fichiers woff2, licence `OFL.txt`). Aucune ressource n'est chargée depuis un autre domaine.
+- `assets/img/` : les photos, en WebP uniquement, en largeurs 500 / 960 / 1280 px, servies par `srcset`. Les sources et licences sont dans `assets/img/credits.json` et `credits.html`.
+
+Des commentaires d'en-tête parlent de `node scripts/*.mjs` ou de `references/*.md`. Ces fichiers ne sont **pas** dans ce dépôt.
+
+## Aperçu et vérifications
+
+- Les scripts modules ont besoin de http, pas de `file://`. Servez la racine du dépôt avec n'importe quel serveur statique, par exemple `python -m http.server 8000`, puis ouvrez `/` et `/en/`.
+- Vérification facultative, dans Chrome sans fenêtre via Node (code de sortie 1 en cas de problème) :
+  - Mise en page : `node assets/layout/check.mjs --url index.html --profile .taste-skill/chrome-layout-check [--shots shots]` (puis `--url en/index.html`). Elle vérifie chaque taille d'écran, que le hero tient sur un écran et le nombre de lignes du h1. Des avertissements `screen-height` sur `#services` et `#expertise` existent déjà : comparez avant et après une modification plutôt que de viser zéro.
+  - `.taste-skill/` et `shots/` sont ignorés par git et servent aux profils Chrome et aux captures d'écran.
+
+## Domaine / SEO
+
+L'adresse du site est écrite dans les balises canonical, hreflang, Open Graph et JSON-LD des pages (`index.html`, `en/index.html`, `credits.html`), ainsi que dans `robots.txt` et `sitemap.xml`. `credits.html` est en `noindex` et son lien canonique pointe vers elle-même. Pour changer de domaine, lancez :
+
+```powershell
+.\set-domain.ps1 https://www.exemple.com
+```
+
+Le script remplace partout l'adresse enregistrée dans `site-url.txt` par la nouvelle. Ne modifiez pas ces adresses à la main, sinon `site-url.txt` ne correspondra plus.
+
+## Marque
+
+`brand/kit/GUIDE.md` est le guide du logo : quel fichier utiliser où, et les couleurs (vert `#3D5230`, kaki `#C9B98F`, noir `#15180F`). La police est Schibsted Grotesk, chargée depuis Google Fonts. Les favicons et le manifeste du site viennent de `brand/kit/web/`. `brand/concepts/` garde les concepts de logo non retenus.
