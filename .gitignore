@@ -4,3 +4,6 @@ brand/renders/
 brand/renders-kit/
 brand/logo/renders/
 brand/concepts/renders/
+
+# Configuration du scan HawkScan local (ne doit pas être publiée par GitHub Pages)
+stackhawk.yml
