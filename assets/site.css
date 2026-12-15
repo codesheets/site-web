@@ -141,6 +141,20 @@
   .site-footer__lang { margin-left: 0; }
 }
 
+/* ---------------------------------------------------------------- sections plus hautes que l'écran
+   system.css fixe chaque section à un ou deux écrans de haut et ne la laisse grandir qu'entre 640 et
+   1279 px de large. Sur un portable (1280 x 720, 1366 x 768, un zoom à 125 %), le contenu de Services,
+   Sécurité et Expertise dépasse alors l'écran et se dessine sur la section suivante. Ici, à partir de
+   1280 px aussi, une section garde au moins ses écrans et grandit au lieu de déborder (même règle que
+   system.css pour la tablette). Le hero reste d'un écran ; #methode règle sa propre hauteur (son « moment »). */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero, #methode) {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero, #methode)) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero, #methode) > :is(.wrap, .container) { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+
 /* ---------------------------------------------------------------- apparition des sections
    html.cs-reveal n'est posé que par le script de la page (JS actif, mouvement non réduit, pas de
    navigateur piloté) : sans lui, tout reste visible. Le hero et #methode (qui a son propre
