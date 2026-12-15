@@ -19,19 +19,23 @@
 :is(.ground-brand, .ground-inverse) .t-label { color: var(--cs-kaki-texte); }
 
 /* ---------------------------------------------------------------- hero vert
-   Le symbole aux 8 bandes en grand motif kaki discret (même dessin que le bord du pied de page),
-   et trois chiffres clés en kaki sous les boutons. */
-.hero.ground-brand { position: relative; overflow: hidden; isolation: isolate; }
+   En bas du hero, sur toute la largeur, les 8 bandes kaki du symbole : le même dessin que le bord haut du
+   pied de page, qui ouvre et ferme la page. Le bas du hero (--hpadb de system.css) grandit de la hauteur de
+   la bande pour que la photo s'arrête au-dessus. Trois chiffres clés en kaki sous les boutons. */
+.hero.ground-brand { position: relative; overflow: hidden; isolation: isolate;
+                     --b: 4px; --g: 2px; --open: 34%; --motif-h: calc(8 * var(--b) + 7 * var(--g));
+                     --hpadb: calc(var(--motif-h) + 24px); }
 .hero.ground-brand > .wrap { position: relative; z-index: 1; }
 .hero.ground-brand .hero__lead { color: var(--cs-kaki-texte); }
-.cs-motif {
-  --b: 10px; --g: 5px; --open: 42%;
-  position: absolute; z-index: 0; left: 0; bottom: 0; width: 46%;
-  height: calc(8 * var(--b) + 7 * var(--g));
-  opacity: .14; pointer-events: none;
+.cs-motif { position: absolute; z-index: 0; left: 0; right: 0; bottom: var(--bar, 0px); height: var(--motif-h); pointer-events: none; }
+/* un grand écran assez haut : la bande prend l'épaisseur de celle du pied de page */
+@media (min-width: 1024px) and (min-height: 820px) {
+  .hero.ground-brand { --b: 6px; --g: 3px; --open: 38%; --hpadb: calc(var(--motif-h) + 40px); }
 }
-/* tablette et téléphone : le texte et la photo s'empilent, le motif passerait sous le titre */
-@media (max-width: 1279px), (max-height: 819px) { .cs-motif { display: none; } }
+/* téléphone : la photo garde sa hauteur minimale, la bande se pose 12 px sous elle */
+@media (max-width: 639px) { .hero.ground-brand { --hpadb: calc(var(--motif-h) + 12px); } }
+/* l'en-tête vert posé sur le hero : sans filet, les deux ne font qu'un */
+.nav--tone:not(.is-open) { border-bottom-color: transparent; }
 /* 1024 à 1279 : la colonne du titre est étroite, « informatiques » en graisse 600 ne doit pas se couper */
 @media (min-width: 1024px) and (max-width: 1279px) { .hero.ground-brand h1 { font-size: clamp(44px, 4.9vw, 58px); } }
 .cs-facts { margin-top: var(--s-7); border-top-color: var(--line); }
