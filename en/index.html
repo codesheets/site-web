@@ -576,6 +576,25 @@ document.querySelectorAll('.nav__item').forEach(function (item) {
   item.addEventListener('mouseleave', function () { item.classList.remove('is-dismissed'); });
   item.querySelector('.nav__link').addEventListener('focus', function () { item.classList.remove('is-dismissed'); });
 });
+/* La carte de service dont le panneau « Pour votre entreprise » est affiché porte aria-current="true",
+   à toutes les largeurs (system.js ne marque la ligne ouverte qu'à partir de 1024 px). La bordure verte
+   de la carte suit cet attribut (assets/site.css). */
+document.querySelectorAll('[data-peek]').forEach(function (root) {
+  var rows = root.querySelectorAll('[data-peek-to]');
+  var panels = root.querySelectorAll('[data-peek-for]');
+  if (!rows.length || !panels.length) return;
+  function sync() {
+    var open = '';
+    panels.forEach(function (p) { if (!p.hidden) open = p.getAttribute('data-peek-for'); });
+    rows.forEach(function (r) {
+      if (r.getAttribute('data-peek-to') === open) r.setAttribute('aria-current', 'true');
+      else r.removeAttribute('aria-current');
+    });
+  }
+  sync();
+  var mo = new MutationObserver(sync);
+  panels.forEach(function (p) { mo.observe(p, { attributes: true, attributeFilter: ['hidden'] }); });
+});
 /* Affiche une section tout de suite, sans transition : avant de mesurer sa position (menu Services)
    ou quand l'adresse vise un de ses éléments (lien direct), sinon son décalage de 16 px fausse le défilement. */
 function csRevealNow(section) {

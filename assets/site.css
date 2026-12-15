@@ -44,7 +44,9 @@
 
 /* ---------------------------------------------------------------- services en cartes
    Dans #services et #securite, chaque ligne de la liste « peek » devient une carte avec son icône
-   (assets/icons/svc-*.svg) ; la carte ouverte est bordée et teintée de vert. */
+   (assets/icons/svc-*.svg) ; la carte ouverte est bordée et teintée de vert. system.js ne la marque
+   (.is-on) qu'à partir de 1024 px : le script de la page pose aria-current="true" sur la carte dont le
+   panneau est affiché, à toutes les largeurs. */
 :is(#services, #securite) [data-peek] > .rows { display: grid; gap: var(--s-2); align-content: start; }
 :is(#services, #securite) [data-peek] > .rows > li {
   grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: start;
@@ -53,7 +55,7 @@
   transition: border-color var(--dur, 160ms) var(--ease, ease), background-color var(--dur, 160ms) var(--ease, ease);
 }
 :is(#services, #securite) [data-peek] > .rows > li:hover { border-color: color-mix(in oklab, var(--cs-vert) 45%, transparent); }
-:is(#services, #securite) [data-peek] > .rows > li.is-on {
+:is(#services, #securite) [data-peek] > .rows > li[aria-current="true"] {
   border-color: var(--cs-vert); box-shadow: inset 0 0 0 0.5px var(--cs-vert);
   background: color-mix(in oklab, var(--cs-vert) 7%, var(--p-bg));
 }
