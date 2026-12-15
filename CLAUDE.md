@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Un site vitrine statique pour **CodeSheets**, une entreprise de services informatiques gérés (MSP) en Guinée. C'est du HTML/CSS/JS simple : pas d'étape de build, pas de `package.json`, pas de tests. Il est servi tel quel par GitHub Pages à l'adresse `https://codesheets.github.io/site-web/`. Tout le contenu est d'abord en français, avec une copie en anglais.
 
-`README.md` est obsolète. Il parle de `style.css`, de `script.js` et d'un formulaire WhatsApp, qui n'existent plus.
+`README.md` présente le site et ses pages. Il est à jour.
 
 ## Pages
 
@@ -51,4 +51,4 @@ Le script remplace partout l'adresse enregistrée dans `site-url.txt` par la nou
 
 ## Marque
 
-`brand/kit/GUIDE.md` est le guide du logo : quel fichier utiliser où, et les couleurs (vert `#3D5230`, kaki `#C9B98F`, noir `#15180F`). La police est Schibsted Grotesk, chargée depuis Google Fonts. Les favicons et le manifeste du site viennent de `brand/kit/web/`. `brand/concepts/` garde les concepts de logo non retenus.
+`brand/kit/GUIDE.md` est le guide du logo : quel fichier utiliser où, et les couleurs (vert `#3D5230`, kaki `#C9B98F`, noir `#15180F`). La police est Schibsted Grotesk, hébergée sur le site (`assets/fonts/`). Les favicons et le manifeste du site viennent de `brand/kit/web/`. `brand/concepts/` garde les concepts de logo non retenus.
