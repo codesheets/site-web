@@ -175,6 +175,12 @@
   .why__list li { padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: 17px; line-height: 1.45; }
   @media (max-width: 639px) { .why { padding: var(--s-4); min-height: 0; } .why .t-label { display: none; } .why__title { font-size: 22px; margin: 0 0 var(--s-3); } .why__list { gap: var(--s-2); } .why__list li { font-size: var(--t-body); padding-top: var(--s-2); } #services .rows li > p { display: none; } }
   .nav__logo { display: inline-flex; align-items: center; gap: 10px; }
+  .credits-back { margin-bottom: var(--s-6); }
+  .credits-back a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+  .credits-back a:hover { text-decoration-color: currentColor; }
+  .credits-rows { max-width: 880px; }
+  .credits-rows .rows__name a, .credits-rows .rows__value a { color: inherit; text-underline-offset: 0.22em; }
+  .credits-rows .rows__value { color: var(--muted); font-variant-numeric: normal; }
 </style>
 </head>
 <body>
@@ -229,17 +235,19 @@
 </header>
 
 <main id="top">
-  <p><a class="link" href="index.html">Retour à l’accueil</a></p>
-  <section class="credits-list" id="credits" aria-labelledby="credits-h">
-    <h1 id="credits-h">Crédits photos</h1>
-    <ul>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg">Carl Lender from Sunrise, USA</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Telecommunications_technician.jpg">U.S. Department of Agriculture Lance Cheung/Multimedia PhotoJournalist</a>, <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg">PiDatacenters</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Summit_Computer_Room_Installation_(rubin-2018-05-02-192415).jpg">Rubin Observatory/ NSF /AURA</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Ville_de_Conaky.jpg">Boubacar Bila Diao Balde</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Servers-0001_42.jpg">Helpameout</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
-    </ul>
+  <section class="section" id="credits" aria-labelledby="credits-h">
+    <div class="wrap">
+      <p class="credits-back"><a href="index.html">← Retour à l’accueil</a></p>
+      <div class="section-head"><h1 id="credits-h">Crédits photos</h1></div>
+      <ul class="rows credits-rows">
+          <li><span class="rows__name"><a href="https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg">Carl Lender from Sunrise, USA</a></span><span class="rows__value"><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></span></li>
+          <li><span class="rows__name"><a href="https://commons.wikimedia.org/wiki/File:Telecommunications_technician.jpg">U.S. Department of Agriculture Lance Cheung/Multimedia PhotoJournalist</a></span><span class="rows__value"><a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></span></li>
+          <li><span class="rows__name"><a href="https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg">PiDatacenters</a></span><span class="rows__value"><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span></li>
+          <li><span class="rows__name"><a href="https://commons.wikimedia.org/wiki/File:Summit_Computer_Room_Installation_(rubin-2018-05-02-192415).jpg">Rubin Observatory/ NSF /AURA</a></span><span class="rows__value"><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></span></li>
+          <li><span class="rows__name"><a href="https://commons.wikimedia.org/wiki/File:Ville_de_Conaky.jpg">Boubacar Bila Diao Balde</a></span><span class="rows__value"><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span></li>
+          <li><span class="rows__name"><a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Servers-0001_42.jpg">Helpameout</a></span><span class="rows__value"><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></span></li>
+      </ul>
+    </div>
   </section>
 </main>
 
