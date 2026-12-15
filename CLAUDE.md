@@ -12,10 +12,11 @@ Un site vitrine statique pour **CodeSheets**, une entreprise de services informa
 
 - `index.html` (FR) et `en/index.html` (EN) sont deux copies de la même page, avec la même structure et les mêmes ids de sections et d'éléments. **Toute modification de l'une doit être faite aussi dans l'autre.** La page EN accède à tous les fichiers communs par `../` (`../assets/...`, `../favicon.ico`). Gardez les chemins relatifs corrects quand vous copiez du balisage d'une page à l'autre.
 - `credits.html` liste les crédits photos. Les sources des photos sont enregistrées dans `assets/img/credits.json`.
-- `assets/site.css` contient ce qui est propre à CodeSheets et commun aux trois pages : les couleurs de la charte (`--cs-*`, contrastes vérifiés en tête du fichier), le pied de page vert (`.site-footer`, bordé des 8 bandes du symbole) et le fond kaki clair des encadrés `.why`. Il est chargé avant les blocs `<style>` des pages, qui l'emportent donc à spécificité égale.
+- `assets/site.css` contient ce qui est propre à CodeSheets et commun aux trois pages : les couleurs de la charte (`--cs-*`, contrastes vérifiés en tête du fichier), le pied de page vert (`.site-footer`, bordé des 8 bandes du symbole), le hero vert (motif `.cs-motif` des 8 bandes, chiffres clés `.cs-facts` affichés à partir de 1280 px), les cartes de services de `#services` et `#securite` (icônes `.svc-ic`), le fond kaki clair des encadrés `.why` et l'apparition des sections au défilement (`html.cs-reveal`, `.is-in`). Il est chargé avant les blocs `<style>` des pages, qui l'emportent donc à spécificité égale.
 - Les liens Facebook et TikTok du pied de page (`.site-footer__social`) sont masqués (`hidden`) tant que les vraies adresses des pages ne sont pas connues.
 - Sur `credits.html`, les liens vers des sections pointent vers `index.html#…`, puisque ces sections n'existent que sur l'accueil.
-- Chaque page porte son CSS propre dans des blocs `<style>` dans le `<head>`. Le seul JS en ligne est le petit script en fin de `<body>` qui referme le menu Services et ouvre le panneau « peek » d'un service (`data-peek` / `data-peek-to`).
+- Chaque page porte son CSS propre dans des blocs `<style>` dans le `<head>`. Le seul JS en ligne est le petit script en fin de `<body>`. Il referme le menu Services, ouvre le panneau « peek » d'un service (`data-peek` / `data-peek-to`) et fait apparaître les sections au défilement. Rien n'est caché sans JS, avec un mouvement réduit ou dans un navigateur piloté.
+- Rythme des fonds : hero vert (`ground-brand`), Services clair, Sécurité beige (`ground-surface`), Expertise verte (`ground-inverse`, dont les variables `--p-inv-*` sont vertes), Méthode et Contact clairs, pied de page vert. Le noir ne sert plus de fond.
 - Les images marquées `data-source="stand-in"` sont des photos de banque d'images provisoires. Le bloc des logos partenaires de la section expertise (`brand/partenaires/NOM.svg`) est commenté en attendant les logos ; le dossier `brand/partenaires/` n'existe pas encore.
 
 ## Le système de design `assets/` (« taste-skill », copié dans le projet)
@@ -26,7 +27,7 @@ Un site vitrine statique pour **CodeSheets**, une entreprise de services informa
 - `assets/ui/cards.css`, `assets/motion/motion.{css,js}`, `assets/layout/layout.{css,js}`, `assets/icons/icon.css`.
 - `assets/moments/moments.js` + `lib.js` + `photo-chapters/` : des « moments » au défilement, attachés par `data-moment="..."` sur une section.
 - `system.js` importe toujours `assets/ui/ui.js`. Il importe aussi à la demande `effects/fx.js` (si un élément a `data-fx` ou `data-glow`) et des fragments `ui/<nom>/` (si `data-ui`) : ces fichiers ont été supprimés, donc utiliser ces attributs demande de les récupérer dans l'historique git.
-- Icônes : `<img data-icon="..." src="assets/icons/<nom>.svg">`, un fichier SVG par icône utilisée. Les attributions sont dans `assets/icons/icons-credits.json`.
+- Icônes : `<img data-icon="..." src="assets/icons/<nom>.svg">`, un fichier SVG par icône utilisée. Les 13 icônes de services `svc-*.svg` (trait vert `#3D5230`) sont dessinées pour le site. Les attributions sont dans `assets/icons/icons-credits.json`.
 - `assets/fonts/` : la police Schibsted Grotesk hébergée sur le site (`fonts.css`, deux fichiers woff2, licence `OFL.txt`). Aucune ressource n'est chargée depuis un autre domaine.
 - `assets/img/` : les photos, en WebP uniquement, en largeurs 500 / 960 / 1280 px, servies par `srcset`. Les sources et licences sont dans `assets/img/credits.json` et `credits.html`.
 
