@@ -130,5 +130,148 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://www.microsoft.com/windows"
+  },
+  {
+    "file": "svc-msp.svg",
+    "icon": "svc-msp",
+    "name": "MSP, services gérés",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-infogerance.svg",
+    "icon": "svc-infogerance",
+    "name": "Infogérance",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-gsti.svg",
+    "icon": "svc-gsti",
+    "name": "GSTI",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-helpdesk.svg",
+    "icon": "svc-helpdesk",
+    "name": "Helpdesk",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-serveurs.svg",
+    "icon": "svc-serveurs",
+    "name": "Serveurs",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-reseau.svg",
+    "icon": "svc-reseau",
+    "name": "Réseau",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-gestion.svg",
+    "icon": "svc-gestion",
+    "name": "Odoo et Sage 100 (gestion)",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-apps.svg",
+    "icon": "svc-apps",
+    "name": "Applications sur mesure",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-cyber.svg",
+    "icon": "svc-cyber",
+    "name": "Cybersécurité",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-sauvegarde.svg",
+    "icon": "svc-sauvegarde",
+    "name": "Sauvegarde et reprise",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-m365.svg",
+    "icon": "svc-m365",
+    "name": "Messagerie",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-telephonie.svg",
+    "icon": "svc-telephonie",
+    "name": "Téléphonie IP",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
+  },
+  {
+    "file": "svc-conseil.svg",
+    "icon": "svc-conseil",
+    "name": "Conseil",
+    "kind": "mono",
+    "source": "CodeSheets (création)",
+    "author": "CodeSheets",
+    "licence": "propriétaire, usage du site",
+    "trademark": false,
+    "colour": "#3d5230"
   }
 ]
