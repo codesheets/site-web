@@ -2,7 +2,9 @@
   CodeSheets : les éléments propres au site, communs aux trois pages (index.html, en/index.html, credits.html).
   Couleurs de la charte (brand/kit/GUIDE.md) : vert #3D5230, kaki #C9B98F, noir #15180F, blanc cassé #F6F4EE.
   Contrastes vérifiés : blanc cassé sur vert 7,8:1 ; kaki éclairci #D6CBAC sur vert 5,3:1 ;
-  texte #15180F sur kaki clair #E6DFCD 13,5:1. Le kaki pur (4,4:1 sur le vert) ne sert qu'au décor.
+  texte #15180F sur kaki clair #E6DFCD 13,5:1. Le kaki pur (4,4:1 sur le vert) ne sert qu'au décor
+  et aux grands chiffres (24 px et plus, seuil 3:1).
+  Refonte : vert foncé #33452A (cartes sur fond vert) : blanc cassé 9,4:1, kaki éclairci 6,4:1, kaki 5,3:1.
 */
 :root {
   --cs-vert: #3d5230;
@@ -11,6 +13,32 @@
   --cs-kaki-clair: #e6dfcd;
   --cs-blanc: #f6f4ee;
 }
+
+/* ---------------------------------------------------------------- fonds verts : étiquettes en kaki */
+:is(.ground-brand, .ground-inverse) .t-label { color: var(--cs-kaki-texte); }
+
+/* ---------------------------------------------------------------- hero vert
+   Le symbole aux 8 bandes en grand motif kaki discret (même dessin que le bord du pied de page),
+   et trois chiffres clés en kaki sous les boutons. */
+.hero.ground-brand { position: relative; overflow: hidden; isolation: isolate; }
+.hero.ground-brand > .wrap { position: relative; z-index: 1; }
+.hero.ground-brand .hero__lead { color: var(--cs-kaki-texte); }
+.cs-motif {
+  --b: 10px; --g: 5px; --open: 42%;
+  position: absolute; z-index: 0; left: 0; bottom: 0; width: 46%;
+  height: calc(8 * var(--b) + 7 * var(--g));
+  opacity: .14; pointer-events: none;
+}
+/* tablette et téléphone : le texte et la photo s'empilent, le motif passerait sous le titre */
+@media (max-width: 1279px) { .cs-motif { display: none; } }
+/* 1024 à 1279 : la colonne du titre est étroite, « informatiques » en graisse 600 ne doit pas se couper */
+@media (min-width: 1024px) and (max-width: 1279px) { .hero.ground-brand h1 { font-size: clamp(44px, 4.9vw, 58px); } }
+.cs-facts { margin-top: var(--s-7); border-top-color: var(--line); }
+.cs-facts > div { grid-column: auto / span 4; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.cs-facts dd { white-space: nowrap; font: var(--display-weight) clamp(22px, 1.9vw, 28px)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--cs-kaki); }
+.cs-facts dt { color: var(--cs-kaki-texte); }
+/* les chiffres ne tiennent sur le premier écran qu'à partir de 1280 px de large */
+@media (max-width: 1279px) { .cs-facts { display: none; } }
 
 /* ---------------------------------------------------------------- encadrés « Pour votre entreprise » */
 .why { background: var(--cs-kaki-clair); box-shadow: inset 4px 0 0 var(--cs-vert); }
@@ -29,6 +57,8 @@
   --b: 4px; --g: 2px; --open: 34%;
   height: calc(8 * var(--b) + 7 * var(--g));
   margin-bottom: var(--s-8);
+}
+.site-footer__stripes, .cs-motif {
   background:
     linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 0 / 100% var(--b),
     linear-gradient(var(--cs-kaki), var(--cs-kaki)) 0 calc(1 * (var(--b) + var(--g))) / 100% var(--b),
