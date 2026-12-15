@@ -554,6 +554,7 @@ document.querySelectorAll('.nav__item').forEach(function (item) {
     var group = row && row.closest('[data-peek]');
     if (!group) return;
     e.preventDefault();
+    csRevealNow(group.closest('main > section'));
     var navH = document.querySelector('.nav').offsetHeight;
     window.scrollTo({ top: group.getBoundingClientRect().top + window.scrollY - navH - 24 });
     row.click();
@@ -562,6 +563,15 @@ document.querySelectorAll('.nav__item').forEach(function (item) {
   item.addEventListener('mouseleave', function () { item.classList.remove('is-dismissed'); });
   item.querySelector('.nav__link').addEventListener('focus', function () { item.classList.remove('is-dismissed'); });
 });
+/* Affiche une section tout de suite, sans transition : avant de mesurer sa position (menu Services)
+   ou quand l'adresse vise un de ses éléments (lien direct), sinon son décalage de 16 px fausse le défilement. */
+function csRevealNow(section) {
+  if (!section || section.classList.contains('is-in')) return;
+  var wrap = section.querySelector(':scope > .wrap');
+  if (wrap) wrap.style.transition = 'none';
+  section.classList.add('is-in');
+  if (wrap) { wrap.getBoundingClientRect(); wrap.style.transition = ''; }
+}
 /* Apparition douce des sections au défilement (styles dans assets/site.css). Rien sans IntersectionObserver,
    avec un mouvement réduit, data-motion="off" ou un navigateur piloté (captures d'écran) : tout reste visible. */
 (function () {
@@ -577,6 +587,8 @@ document.querySelectorAll('.nav__item').forEach(function (item) {
     });
   }, { rootMargin: '0px 0px -10% 0px' });
   html.classList.add('cs-reveal');
+  var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) csRevealNow(target.closest('main > section'));
   sections.forEach(function (s) {
     var r = s.getBoundingClientRect();
     if (r.top < window.innerHeight && r.bottom > 0) s.classList.add('is-in'); else io.observe(s);
