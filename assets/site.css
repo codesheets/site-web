@@ -4,7 +4,8 @@
   Contrastes vérifiés : blanc cassé sur vert 7,8:1 ; kaki éclairci #D6CBAC sur vert 5,3:1 ;
   texte #15180F sur kaki clair #E6DFCD 13,5:1. Le kaki pur (4,4:1 sur le vert) ne sert qu'au décor
   et aux grands chiffres (24 px et plus, seuil 3:1).
-  Refonte : vert foncé #33452A (cartes sur fond vert) : blanc cassé 9,4:1, kaki éclairci 6,4:1, kaki 5,3:1.
+  Refonte : kaki éclairci #D6CBAC sur vert 5,3:1 pour les petits textes (numéros des piliers, libellés).
+  Vert foncé #33452A (cartes sur fond vert) : blanc cassé 9,4:1, kaki éclairci 6,4:1, kaki 5,3:1.
 */
 :root {
   --cs-vert: #3d5230;
@@ -30,15 +31,16 @@
   opacity: .14; pointer-events: none;
 }
 /* tablette et téléphone : le texte et la photo s'empilent, le motif passerait sous le titre */
-@media (max-width: 1279px) { .cs-motif { display: none; } }
+@media (max-width: 1279px), (max-height: 819px) { .cs-motif { display: none; } }
 /* 1024 à 1279 : la colonne du titre est étroite, « informatiques » en graisse 600 ne doit pas se couper */
 @media (min-width: 1024px) and (max-width: 1279px) { .hero.ground-brand h1 { font-size: clamp(44px, 4.9vw, 58px); } }
 .cs-facts { margin-top: var(--s-7); border-top-color: var(--line); }
 .cs-facts > div { grid-column: auto / span 4; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .cs-facts dd { white-space: nowrap; font: var(--display-weight) clamp(22px, 1.9vw, 28px)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--cs-kaki); }
 .cs-facts dt { color: var(--cs-kaki-texte); }
-/* les chiffres ne tiennent sur le premier écran qu'à partir de 1280 px de large */
-@media (max-width: 1279px) { .cs-facts { display: none; } }
+/* les chiffres ne tiennent sur le premier écran qu'à partir de 1280 px de large et 820 px de haut
+   (un portable 1366 x 768 n'en laisse qu'environ 650 au navigateur) */
+@media (max-width: 1279px), (max-height: 819px) { .cs-facts { display: none; } }
 
 /* ---------------------------------------------------------------- services en cartes
    Dans #services et #securite, chaque ligne de la liste « peek » devient une carte avec son icône
