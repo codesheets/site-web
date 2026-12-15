@@ -141,28 +141,45 @@
   .site-footer__lang { margin-left: 0; }
 }
 
-/* ---------------------------------------------------------------- sections plus hautes que l'écran
-   system.css fixe chaque section à un ou deux écrans de haut et ne la laisse grandir qu'entre 640 et
-   1279 px de large. Sur un portable (1280 x 720, 1366 x 768, un zoom à 125 %), le contenu de Services,
-   Sécurité et Expertise dépasse alors l'écran et se dessine sur la section suivante. Ici, à partir de
-   1280 px aussi, une section garde au moins ses écrans et grandit au lieu de déborder (même règle que
-   system.css pour la tablette). Le hero reste d'un écran ; #methode règle sa propre hauteur (son « moment »). */
-@media (min-width: 1280px) {
-  main > :is(section, .section):not(.hero, .section--hero, #methode) {
-    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
-  }
-  :where(main > :is(section, .section):not(.hero, .section--hero, #methode)) { display: flex; flex-direction: column; }
-  main > :is(section, .section):not(.hero, .section--hero, #methode) > :is(.wrap, .container) { flex: 1 0 auto; height: auto; min-height: 0; }
+/* ---------------------------------------------------------------- sections à la hauteur de leur contenu
+   system.css fait de chaque section un écran (ou deux) de haut, avec 120 px au-dessus et 72 px en dessous :
+   le contenu plus court laissait de grands vides, le plus long débordait sur la section suivante.
+   Ici, sauf pour le hero (toujours un écran), chaque section prend la hauteur de son contenu, avec
+   96 px au-dessus et 48 px en dessous (64 et 32 sur un téléphone ; la place de la barre d'actions
+   du téléphone est réservée sous le pied de page, pas sous chaque section). */
+main > :is(section, .section):not(.hero, .section--hero) {
+  height: auto; min-height: 0;
+  padding: var(--s-9) 0 var(--s-7);
 }
+main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) { height: auto; min-height: 0; }
+/* Services : ses deux groupes l'un sous l'autre, sans la moitié d'écran réservée à chacun */
+main > :is(section, .section).g2 > :is(.wrap, .container) { display: flex; flex-direction: column; row-gap: var(--s-9); }
+@media (max-width: 639px) {
+  main > :is(section, .section):not(.hero, .section--hero) { padding: var(--s-8) 0 var(--s-6); }
+  main > :is(section, .section).g2 > :is(.wrap, .container) { row-gap: var(--s-8); }
+}
+
+/* ---------------------------------------------------------------- Méthode : les 3 étapes côte à côte
+   (la disposition « au repos » de l'ancien moment photo-chapters, sans l'animation qui gardait
+   la page immobile pendant trois écrans) */
+#methode .mo-ph { display: grid; gap: var(--s-7); }
+#methode .mo-ph__head { display: grid; gap: var(--s-4); max-width: 46ch; }
+#methode .mo-ph__list { display: grid; gap: var(--s-6) var(--s-5); margin: 0; padding: 0; list-style: none; }
+#methode .mo-ph__ch { display: grid; gap: var(--s-2); align-content: start; }
+#methode .mo-ph__pic { margin: 0 0 var(--s-3); border-radius: var(--r-md); overflow: hidden; }
+#methode .mo-ph__pic > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+#methode .mo-ph__ch h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-lead); line-height: 1.3; letter-spacing: -0.01em; }
+#methode .mo-ph__ch p { max-width: 44ch; }
+@media (min-width: 640px) { #methode .mo-ph__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { #methode .mo-ph__pic > img { aspect-ratio: 16 / 10; } }
 
 /* ---------------------------------------------------------------- apparition des sections
    html.cs-reveal n'est posé que par le script de la page (JS actif, mouvement non réduit, pas de
-   navigateur piloté) : sans lui, tout reste visible. Le hero et #methode (qui a son propre
-   « moment » au défilement) ne sont pas concernés. Écran seulement : à l'impression, tout est visible. */
+   navigateur piloté) : sans lui, tout reste visible. Le hero n'est pas concerné. Écran seulement : à l'impression, tout est visible. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  html.cs-reveal:not([data-motion="off"]) main > section:not(.hero):not(#methode) > .wrap {
+  html.cs-reveal:not([data-motion="off"]) main > section:not(.hero) > .wrap {
     opacity: 0; transform: translateY(16px);
     transition: opacity 600ms var(--m-ease-enter, ease-out), transform 600ms var(--m-ease-enter, ease-out);
   }
-  html.cs-reveal:not([data-motion="off"]) main > section.is-in:not(.hero):not(#methode) > .wrap { opacity: 1; transform: none; }
+  html.cs-reveal:not([data-motion="off"]) main > section.is-in:not(.hero) > .wrap { opacity: 1; transform: none; }
 }

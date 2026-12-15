@@ -212,15 +212,12 @@
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="../assets/moments/moments.js"><link rel="modulepreload" href="../assets/moments/lib.js"><link rel="modulepreload" href="../assets/moments/photo-chapters/moment.js">
 <!-- page CSS: the logo's symbol, the tool tiles inside the dark band's visual -->
 <style>
   .nav__logo .logo-sym, .closing .logo-sym { width: 28px; height: 28px; flex: none; }
   :is(#services, #securite) .ic-row { display: inline-flex; gap: var(--s-3); align-items: center; }
   :is(#services, #securite) .ic-row img { height: 24px; width: auto; display: block; }
   .devis-photo { --pl-r: 1.33; }
-  @media (max-width: 639px) { #methode { min-height: calc(2 * 100lvh); } }
   @media (min-width: 1024px) { .nav .nav__item.is-dismissed > .nav__menu { opacity: 0; visibility: hidden; transform: translateY(-6px); transition-delay: 0s; } .nav .nav__item.is-dismissed > .nav__link .chev { transform: none; } }
   .contact-actions { margin-top: var(--s-6); }
   @media (max-width: 639px) { .devis-photo { --pl-r: 1.2; } }
@@ -257,7 +254,7 @@
      deal: hero split, nav nav-mega, close close-type, footer footer-visit, rhythm dark-band, buttons arrow,
      mark: le logo du client (CodeSheets, piste E) à la place de ring
      palette: couleurs du client (blanc cassé, kaki, vert kaki, noir) via start.mjs brand; pairing schibsted
-     moments: photo-chapters dans #methode -->
+     moments: aucun (la Méthode est statique, 3 étapes côte à côte) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -466,22 +463,22 @@
     </div>
   </section>
 
-  <section class="section" id="methode" data-moment="photo-chapters" aria-labelledby="methode-h">
+  <section class="section" id="methode" aria-labelledby="methode-h">
     <div class="wrap mo-ph">
       <div class="mo-ph__head"><h2 id="methode-h">The 3 steps of a managed contract</h2><p>One contact person, from the first audit to the helpdesk.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/photo-f120800147-960.webp" srcset="../assets/img/photo-f120800147-500.webp 500w, ../assets/img/photo-f120800147-960.webp 960w" sizes="100vw" loading="lazy" decoding="async" alt="An aisle of server racks in a data centre" width="960" height="640"></figure>
+          <figure class="mo-ph__pic"><img src="../assets/img/photo-f120800147-960.webp" srcset="../assets/img/photo-f120800147-500.webp 500w, ../assets/img/photo-f120800147-960.webp 960w" sizes="(max-width: 639px) 100vw, 33vw" loading="lazy" decoding="async" alt="An aisle of server racks in a data centre" width="960" height="640"></figure>
           <h3>Workstation and server audit</h3>
           <p>We list your workstations, servers and software on site, then send a written quote.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/photo-f201395036-1280.webp" srcset="../assets/img/photo-f201395036-500.webp 500w, ../assets/img/photo-f201395036-960.webp 960w, ../assets/img/photo-f201395036-1280.webp 1280w" sizes="100vw" loading="lazy" decoding="async" alt="A technician connects optical fibres in a network rack" width="1280" height="853"></figure>
+          <figure class="mo-ph__pic"><img src="../assets/img/photo-f201395036-1280.webp" srcset="../assets/img/photo-f201395036-500.webp 500w, ../assets/img/photo-f201395036-960.webp 960w, ../assets/img/photo-f201395036-1280.webp 1280w" sizes="(max-width: 639px) 100vw, 33vw" loading="lazy" decoding="async" alt="A technician connects optical fibres in a network rack" width="1280" height="853"></figure>
           <h3>Setup and training</h3>
           <p>We fix what the audit finds, install monitoring and train your teams.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/photo-f44808038-960.webp" srcset="../assets/img/photo-f44808038-500.webp 500w, ../assets/img/photo-f44808038-960.webp 960w" sizes="100vw" loading="lazy" decoding="async" alt="A server room with rows of racks" width="960" height="640"></figure>
+          <figure class="mo-ph__pic"><img src="../assets/img/photo-f44808038-960.webp" srcset="../assets/img/photo-f44808038-500.webp 500w, ../assets/img/photo-f44808038-960.webp 960w" sizes="(max-width: 639px) 100vw, 33vw" loading="lazy" decoding="async" alt="A server room with rows of racks" width="960" height="640"></figure>
           <h3>Monitoring and helpdesk</h3>
           <p>Constant monitoring, ITSM tickets and support for your users.</p>
         </li>
@@ -594,7 +591,7 @@ function csRevealNow(section) {
   var html = document.documentElement;
   if (!('IntersectionObserver' in window) || navigator.webdriver || html.getAttribute('data-motion') === 'off' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sections = document.querySelectorAll('main > section:not(.hero):not(#methode)');
+  var sections = document.querySelectorAll('main > section:not(.hero)');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
