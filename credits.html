@@ -254,36 +254,39 @@
 <footer class="site-footer" id="contact" aria-label="Contact">
   <div class="site-footer__stripes" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="grid site-footer__main">
-      <div class="span-5 site-footer__brand">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
         <a class="site-footer__mark" href="index.html" aria-label="Accueil CodeSheets"><img src="brand/logo/symbol-kaki.svg" alt="" width="44" height="44">CodeSheets</a>
         <p>Services informatiques gérés pour les entreprises de Guinée, avec une équipe sur place à Kagbélen.</p>
-      </div>
-      <div class="span-6 start-7 site-footer__contact">
-        <ul class="site-footer__phones">
-          <li><a href="https://wa.me/224620833502?text=Bonjour%20CodeSheets">620 83 35 02</a><span class="site-footer__tag">WhatsApp</span></li>
-          <li><a href="tel:+224662858516">662 85 85 16</a></li>
-        </ul>
-        <p><a href="mailto:codesheets01@gmail.com">codesheets01@gmail.com</a></p>
-        <address>Kagbélen, Dubréka</address>
         <!-- Réseaux sociaux masqués tant que les adresses des pages ne sont pas connues : mettre les adresses exactes
              des pages Facebook et TikTok de CodeSheets dans les liens ci-dessous, puis retirer l'attribut hidden. -->
         <ul class="site-footer__social" aria-label="Réseaux sociaux" hidden>
-            <li><a href="https://www.facebook.com/" rel="me noopener" target="_blank"><img data-icon="si:facebook" src="assets/icons/facebook.svg" alt="" width="20" height="20">Facebook</a></li>
-            <li><a href="https://www.tiktok.com/" rel="me noopener" target="_blank"><img data-icon="si:tiktok" src="assets/icons/tiktok.svg" alt="" width="20" height="20">TikTok</a></li>
+          <li><a href="https://www.facebook.com/" rel="me noopener" target="_blank"><img data-icon="si:facebook" src="assets/icons/facebook.svg" alt="" width="20" height="20">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/" rel="me noopener" target="_blank"><img data-icon="si:tiktok" src="assets/icons/tiktok.svg" alt="" width="20" height="20">TikTok</a></li>
         </ul>
       </div>
+      <div class="site-footer__contact">
+        <h2 class="site-footer__title">Nous joindre</h2>
+        <dl class="site-footer__list">
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/224620833502?text=Bonjour%20CodeSheets">+224 620 83 35 02</a></dd></div>
+          <div><dt>Téléphone</dt><dd><a href="tel:+224662858516">+224 662 85 85 16</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:codesheets01@gmail.com">codesheets01@gmail.com</a></dd></div>
+          <div><dt>Adresse</dt><dd><address>Kagbélen, Dubréka</address></dd></div>
+        </dl>
+      </div>
+      <nav class="site-footer__nav" aria-labelledby="footer-nav-title">
+        <h2 class="site-footer__title" id="footer-nav-title">Plan du site</h2>
+        <ul>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#expertise">Expertise</a></li>
+          <li><a href="index.html#methode">Méthode</a></li>
+          <li><a href="index.html#devis">Contact et devis</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav class="site-footer__nav" aria-label="Plan du site">
-      <a href="index.html#services">Services</a>
-      <a href="index.html#expertise">Expertise</a>
-      <a href="index.html#methode">Méthode</a>
-      <a href="index.html#devis">Contact et devis</a>
-      <a class="site-footer__lang" href="en/" hreflang="en" lang="en">English</a>
-    </nav>
     <div class="site-footer__legal">
-      <span>&copy; 2026 CodeSheets</span>
-      <a href="credits.html">Crédits photos</a>
+      <div>&copy; 2026 CodeSheets<a href="credits.html">Crédits photos</a></div>
+      <div class="site-footer__lang" role="group" aria-label="Langue"><span aria-current="true">FR</span><a href="en/" hreflang="en" lang="en">EN</a></div>
     </div>
   </div>
 </footer>
