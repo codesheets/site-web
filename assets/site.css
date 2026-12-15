@@ -153,16 +153,8 @@
                       margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line);
                       font-size: 14px; color: var(--muted); }
 .site-footer__legal > div { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
-.site-footer__legal a { color: var(--muted); }
-.site-footer__legal a:hover { color: var(--ink); }
-
-/* FR | EN : la langue affichée est pleine, l'autre est un lien */
-.site-footer__lang { gap: 0 !important; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
-.site-footer__lang > * { min-width: 44px; padding: 6px 12px; border-radius: 999px; text-align: center;
-                         font-weight: 500; letter-spacing: 0.04em; line-height: 1.2; }
-.site-footer__lang span { background: var(--cs-kaki-texte); color: var(--cs-vert); }
-.site-footer .site-footer__lang a { color: var(--ink); text-decoration: none; }
-.site-footer .site-footer__lang a:hover { background: color-mix(in oklab, var(--cs-blanc) 12%, transparent); color: var(--ink); }
+.site-footer__legal > div > a { color: var(--muted); }
+.site-footer__legal > div > a:hover { color: var(--ink); }
 
 @media (max-width: 639px) {
   .site-footer { padding-top: var(--s-4); }
@@ -173,6 +165,42 @@
   .site-footer__nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer__legal { margin-top: var(--s-7); }
 }
+
+/* ---------------------------------------------------------------- choix de la langue (en-tête et pied de page)
+   FR | EN dans une pastille : la langue affichée est remplie aux couleurs du bouton principal, l'autre est un lien.
+   Dans un <div>, pas un <p> : motion.css souligne les liens des paragraphes. */
+.cs-lang { display: inline-flex; align-items: center; padding: 3px; border: 1px solid var(--line-strong, var(--line)); border-radius: 999px; font-size: 14px; }
+.cs-lang > * { min-width: 40px; padding: 6px 11px; border-radius: 999px; text-align: center;
+               font-weight: 500; letter-spacing: 0.04em; line-height: 1.2; }
+.cs-lang > span { background: var(--action); color: var(--action-ink); }
+.cs-lang > a, .site-footer .cs-lang > a { color: var(--ink); text-decoration: none;
+               transition: background-color var(--dur, 160ms) var(--ease, ease); }
+.cs-lang > a:hover, .site-footer .cs-lang > a:hover { background: color-mix(in oklab, var(--ink) 10%, transparent); color: var(--ink); }
+.cs-lang > a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- en-tête
+   Sur le hero vert, le script de la page lui donne nav--tone (la variante verte de system.css) : il se fond
+   dans le hero, logo kaki, bouton blanc cassé. Il redevient clair une fois le hero passé, et quand le menu
+   du téléphone est ouvert. */
+.nav { transition: background-color var(--dur, 160ms) var(--ease, ease), color var(--dur, 160ms) var(--ease, ease),
+                   border-color var(--dur, 160ms) var(--ease, ease); }
+.nav__logo .logo-sym--inv { display: none; }
+.nav--tone:not(.is-open) .nav__logo .logo-sym:not(.logo-sym--inv) { display: none; }
+.nav--tone:not(.is-open) .nav__logo .logo-sym--inv { display: block; }
+.nav--tone.is-open { --bg: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted); --accent: var(--p-accent); --accent-ink: var(--p-accent-ink);
+                     --action: var(--p-action); --action-ink: var(--p-action-ink);
+                     --line: color-mix(in oklab, var(--p-ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 20%, transparent); }
+.nav .nav__actions { gap: var(--s-5); }
+
+/* la rubrique à l'écran : le même trait de 2 px que la page en cours (system.css) */
+.nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px;
+                                            height: 2px; border-radius: 2px; background: currentColor; }
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__link[aria-current="location"]::after { left: var(--s-2); right: var(--s-2); } }
+@media (max-width: 1023px) {
+  .nav.is-open .nav__link[aria-current="location"]::after { left: 0; right: auto; width: 24px; bottom: 10px; }
+  .nav.is-open .nav__actions .cs-lang { order: 2; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 
 /* ---------------------------------------------------------------- sections à la hauteur de leur contenu
    system.css fait de chaque section un écran (ou deux) de haut, avec 120 px au-dessus et 72 px en dessous :
