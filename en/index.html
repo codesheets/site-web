@@ -2,6 +2,22 @@
 <html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
+<script>
+/* Une adresse avec une ancre (#top, #devis…) : le navigateur y ramène la page à la fin du chargement,
+   même si le visiteur a déjà commencé à défiler. Dès qu'il défile pendant le chargement, on retire
+   l'ancre de l'adresse pour qu'il reste où il est. */
+(function () {
+  if (!location.hash || document.readyState === 'complete') return;
+  var types = ['wheel', 'touchmove', 'keydown'];
+  function off() { types.forEach(function (t) { removeEventListener(t, drop, true); }); }
+  function drop() {
+    off();
+    if (document.readyState !== 'complete' && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  types.forEach(function (t) { addEventListener(t, drop, { capture: true, passive: true }); });
+  addEventListener('load', off);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CodeSheets | Managed IT services, MSP and helpdesk in Guinea</title>
 <meta name="description" content="CodeSheets, in Kagbélen (Dubréka): MSP, IT outsourcing, ITSM, helpdesk and cybersecurity with the methods of a Canadian MSP partner, Linux and Windows servers, networks, Odoo and Sage 100 for businesses in Guinea.">
